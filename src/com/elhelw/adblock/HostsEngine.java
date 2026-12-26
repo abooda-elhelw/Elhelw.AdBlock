@@ -119,7 +119,7 @@ public final class HostsEngine {
     private void writeModuleProp() {
         String prop = "id=" + MODULE_ID + "\n"
                 + "name=Elhelw AdBlock\n"
-                + "version=1.0\n"
+                + "version=1.0.1\n"
                 + "versionCode=1\n"
                 + "author=Elhelw\n"
                 + "description=System-wide ad blocking (hosts). Managed by the Elhelw AdBlock app.\n";
