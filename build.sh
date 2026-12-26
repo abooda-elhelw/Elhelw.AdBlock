@@ -11,6 +11,12 @@ rm -rf "$OUT"; mkdir -p "$OUT/classes"
 "$BT/d8" --lib "$PLAT" --min-api 21 --output "$OUT" $(find "$OUT/classes" -name '*.class')
 "$BT/aapt2" compile --dir "$HERE/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$PLAT" --manifest "$HERE/AndroidManifest.xml" -R "$OUT/res.zip" -A "$HERE/assets" --min-sdk-version 21 --target-sdk-version 33 --version-code 1 --version-name 1.0 --auto-add-overlay
+python3 - "$OUT/base.apk" "$OUT/classes.dex" <<'PYDEX'
+import sys, zipfile
+apk, dex = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(apk, 'a', zipfile.ZIP_DEFLATED) as z:
+    z.write(dex, 'classes.dex')
+PYDEX
 mkdir -p "$KEYS"
 [ -f "$KEYS/elhelw-adblock.jks" ] || "$JH/bin/keytool" -genkeypair -keystore "$KEYS/elhelw-adblock.jks" -storetype PKCS12 -storepass adblock12345 -keypass adblock12345 -alias elhelw-adblock -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Elhelw AdBlock, O=Abooda, C=EG"
 "$BT/zipalign" -f 4 "$OUT/base.apk" "$OUT/aligned.apk"
